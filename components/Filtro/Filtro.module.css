@@ -1,0 +1,29 @@
+.filtro {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: var(--espaco);
+}
+
+.campo {
+  padding: 10px 12px;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .filtro {
+    flex-direction: row;
+  }
+
+  .campo:first-child {
+    flex: 2;
+  }
+
+  .campo:last-child {
+    flex: 1;
+  }
+}

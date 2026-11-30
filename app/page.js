@@ -1,69 +1,85 @@
-import Image from "next/image";
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import Mensagem from "@/components/Mensagem/Mensagem";
 import styles from "./page.module.css";
 
-export default function Home() {
+function validar({ email, senha }) {
+  const erros = {};
+  if (!email.trim()) erros.email = "O e-mail é obrigatório.";
+  else if (!/^\S+@\S+\.\S+$/.test(email.trim())) erros.email = "Informe um e-mail válido.";
+  if (!senha) erros.senha = "A senha é obrigatória.";
+  return erros;
+}
+
+export default function Login() {
+  const router = useRouter();
+  const [valores, setValores] = useState({ email: "", senha: "" });
+  const [erros, setErros] = useState({});
+  const [erroGeral, setErroGeral] = useState("");
+  const [enviando, setEnviando] = useState(false);
+
+  function alterar(e) {
+    setValores({ ...valores, [e.target.name]: e.target.value });
+  }
+
+  async function enviar(e) {
+    e.preventDefault();
+    setErroGeral("");
+
+    const novosErros = validar(valores);
+    setErros(novosErros);
+    if (Object.keys(novosErros).length > 0) return;
+
+    setEnviando(true);
+    // Etapa 3: aqui vai o fetch com POST em /login, guardar o token
+    // no localStorage e mostrar em erroGeral a mensagem se der 401.
+    console.log("Login:", valores.email);
+    setEnviando(false);
+    router.push("/");
+  }
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.js</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+    <div className={styles.pagina}>
+      <h2 className={styles.titulo}>Entrar</h2>
+
+      <form className={styles.form} onSubmit={enviar} noValidate>
+        <label className={styles.campo}>
+          <span className={styles.rotulo}>E-mail</span>
+          <input
+            name="email"
+            type="email"
+            className={`${styles.input} ${erros.email ? styles.invalido : ""}`}
+            value={valores.email}
+            onChange={alterar}
+          />
+          {erros.email && <span className={styles.erro}>{erros.email}</span>}
+        </label>
+
+        <label className={styles.campo}>
+          <span className={styles.rotulo}>Senha</span>
+          <input
+            name="senha"
+            type="password"
+            className={`${styles.input} ${erros.senha ? styles.invalido : ""}`}
+            value={valores.senha}
+            onChange={alterar}
+          />
+          {erros.senha && <span className={styles.erro}>{erros.senha}</span>}
+        </label>
+
+        <Mensagem tipo="erro" texto={erroGeral} />
+
+        <button type="submit" className={styles.botao} disabled={enviando}>
+          {enviando ? "Entrando..." : "Entrar"}
+        </button>
+      </form>
+
+      <p className={styles.rodape}>
+        Não tem conta? <Link href="/cadastro">Cadastre-se</Link>
+      </p>
     </div>
   );
 }

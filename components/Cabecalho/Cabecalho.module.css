@@ -1,15 +1,31 @@
 .cabecalho {
   background: var(--cor-texto);
   color: var(--cor-superficie);
+}
+
+.conteudo {
+  max-width: 1100px;
+  margin: 0 auto;
   padding: var(--espaco);
-  text-align: center;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
 }
-.titulo {
-  margin: 0;
-  font-size: 1.6rem;
+
+.logo {
+  font-size: 1.3rem;
+  font-weight: bold;
 }
-.subtitulo {
-  margin: 0;
-  font-size: 0.9rem;
-  opacity: 0.8;
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 0.95rem;
+}
+
+.menu a:hover {
+  text-decoration: underline;
 }

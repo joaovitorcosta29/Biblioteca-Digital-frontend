@@ -1,0 +1,11 @@
+.lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--espaco);
+}
+
+@media (min-width: 768px) {
+  .lista {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  }
+}

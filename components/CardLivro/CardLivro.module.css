@@ -1,0 +1,71 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  overflow: hidden;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+}
+
+.capa {
+  aspect-ratio: 2 / 3;
+  background: var(--cor-borda);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.capa img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.semCapa {
+  color: var(--cor-texto-suave);
+  font-size: 0.9rem;
+}
+
+.info {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.titulo {
+  font-size: 1rem;
+  line-height: 1.25;
+}
+
+.autor,
+.genero {
+  font-size: 0.85rem;
+  color: var(--cor-texto-suave);
+}
+
+.etiqueta {
+  margin-top: auto;
+  align-self: flex-start;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+.disponivel {
+  background: var(--cor-sucesso-fundo);
+  color: var(--cor-sucesso);
+}
+
+.emprestado {
+  background: var(--cor-erro-fundo);
+  color: var(--cor-erro);
+}

@@ -1,0 +1,79 @@
+.pagina {
+  max-width: 420px;
+  margin: 0 auto;
+  padding: var(--espaco);
+}
+
+.titulo {
+  font-size: 1.5rem;
+  margin-bottom: var(--espaco);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  padding: var(--espaco);
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rotulo {
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+.input {
+  padding: 10px 12px;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+  width: 100%;
+}
+
+.invalido {
+  border-color: var(--cor-erro);
+}
+
+.erro {
+  color: var(--cor-erro);
+  font-size: 0.85rem;
+}
+
+.botao {
+  padding: 10px 16px;
+  border-radius: var(--raio);
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  background: var(--cor-primaria);
+  color: var(--cor-superficie);
+}
+
+.botao:hover {
+  background: var(--cor-primaria-escura);
+}
+
+.botao:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.rodape {
+  margin-top: var(--espaco);
+  text-align: center;
+  color: var(--cor-texto-suave);
+}
+
+.rodape a {
+  color: var(--cor-primaria);
+  font-weight: bold;
+}
