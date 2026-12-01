@@ -19,35 +19,6 @@
   padding: var(--espaco);
 }
 
-.campo {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.rotulo {
-  font-weight: bold;
-  font-size: 0.9rem;
-}
-
-.input {
-  padding: 10px 12px;
-  border: 1px solid var(--cor-borda);
-  border-radius: var(--raio);
-  background: var(--cor-superficie);
-  color: var(--cor-texto);
-  width: 100%;
-}
-
-.invalido {
-  border-color: var(--cor-erro);
-}
-
-.erro {
-  color: var(--cor-erro);
-  font-size: 0.85rem;
-}
-
 .checkbox {
   display: flex;
   align-items: center;
@@ -61,28 +32,10 @@
   margin-top: 8px;
 }
 
-.botao {
-  padding: 10px 16px;
-  border-radius: var(--raio);
-  border: none;
-  cursor: pointer;
-  font-weight: bold;
-  background: var(--cor-primaria);
-  color: var(--cor-superficie);
-}
-
-.botao:hover {
-  background: var(--cor-primaria-escura);
-}
-
-.botao:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
 .cancelar {
   padding: 10px 16px;
   border-radius: var(--raio);
   border: 1px solid var(--cor-borda);
   background: var(--cor-superficie);
+  font-weight: bold;
 }
