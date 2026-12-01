@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import Mensagem from "@/components/Mensagem/Mensagem";
-import styles from "../login/page.module.css";
+import styles from "./page.module.css";
 
 function validar({ nome, email, senha, confirmar }) {
   const erros = {};
