@@ -9,13 +9,13 @@ export default function NovoLivro() {
   const router = useRouter();
   const [sucesso, setSucesso] = useState("");
 
-  function salvar(dados) {
-    // Etapa 3: aqui vai o fetch com method POST
+
+const salvar = async (dados) => {
     console.log("Novo livro:", dados);
     setSucesso("Livro cadastrado com sucesso!");
     setTimeout(() => router.push("/"), 1000);
-  }
-
+  };
+  
   return (
     <FormLivro
       titulo="Novo livro"
