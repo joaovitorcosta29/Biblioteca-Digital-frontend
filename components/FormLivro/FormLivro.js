@@ -96,6 +96,7 @@ export default function FormLivro({
       });
     } catch (erro) {
       setMensagem(erro.message);
+    } finally {
       setSalvando(false);
     }
   }

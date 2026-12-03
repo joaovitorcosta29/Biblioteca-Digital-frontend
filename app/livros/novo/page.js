@@ -32,11 +32,10 @@ function Cadastro() {
       .finally(() => setCarregando(false));
   }, []);
 
-  // Se a API devolver erro (400, 409...), o FormLivro mostra a mensagem dela.
   const salvar = async (dados) => {
     await chamarApi("/livros", { method: "POST", body: dados });
     setSucesso("Livro cadastrado com sucesso!");
-    setTimeout(() => router.push("/"), 1000);
+    setTimeout(() => router.replace("/"), 1000);
   };
 
   if (carregando) return <Carregando texto="Carregando gêneros..." />;

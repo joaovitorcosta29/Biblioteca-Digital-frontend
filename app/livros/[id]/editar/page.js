@@ -35,12 +35,14 @@ function Edicao() {
       })
       .catch((e) => setErro(e.status === 404 ? "Livro não encontrado." : e.message))
       .finally(() => setCarregando(false));
+
+    return () => setSucesso("");
   }, [id]);
 
   const salvar = async (dados) => {
+    setSucesso("");
     await chamarApi(`/livros/${id}`, { method: "PUT", body: dados });
     setSucesso("Livro atualizado com sucesso!");
-    setTimeout(() => router.push(`/livros/${id}`), 1000);
   };
 
   if (carregando) return <Carregando texto="Carregando livro..." />;
