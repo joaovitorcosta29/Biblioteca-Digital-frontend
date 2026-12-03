@@ -76,3 +76,12 @@
     flex-direction: row;
   }
 }
+
+.aviso {
+  color: var(--cor-texto-suave);
+}
+
+.aviso a {
+  color: var(--cor-primaria);
+  font-weight: bold;
+}

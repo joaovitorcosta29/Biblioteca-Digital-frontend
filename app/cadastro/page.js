@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import Mensagem from "@/components/Mensagem/Mensagem";
+import { chamarApi } from "@/lib/api";
 import styles from "./page.module.css";
 
 function validar({ nome, email, senha, confirmar }) {
@@ -38,12 +39,22 @@ export default function Cadastro() {
     if (Object.keys(novosErros).length > 0) return;
 
     setEnviando(true);
-    // Etapa 3: aqui vai o fetch com POST em /usuarios, enviando só
-    // { nome, email, senha }. Se vier 409, mostrar "E-mail já cadastrado".
-    console.log("Cadastro:", valores.nome, valores.email);
-    setEnviando(false);
-    setSucesso("Conta criada com sucesso! Redirecionando para o login...");
-    setTimeout(() => router.push("/login"), 1200);
+    try {
+      // envia só { nome, email, senha }: o "confirmar" fica no front
+      await chamarApi("/usuarios", {
+        method: "POST",
+        body: {
+          nome: valores.nome.trim(),
+          email: valores.email.trim(),
+          senha: valores.senha,
+        },
+      });
+      setSucesso("Conta criada com sucesso! Redirecionando para o login...");
+      setTimeout(() => router.push("/login"), 1200);
+    } catch (e) {
+      setErroGeral(e.message); // ex.: 409 "Este e-mail já está cadastrado"
+      setEnviando(false);
+    }
   }
 
   const classe = (campo) => `${styles.input} ${erros[campo] ? styles.invalido : ""}`;

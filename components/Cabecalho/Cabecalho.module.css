@@ -4,7 +4,7 @@
 }
 
 .conteudo {
-  max-width: 1100px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: var(--espaco);
   display: flex;
@@ -22,10 +22,39 @@
 .menu {
   display: flex;
   flex-wrap: wrap;
-  gap: 16px;
+  align-items: center;
+  gap: 8px 16px;
   font-size: 0.95rem;
 }
 
-.menu a:hover {
-  text-decoration: underline;
+.link,
+.ativo {
+  padding-bottom: 2px;
+  border-bottom: 2px solid transparent;
+}
+
+.link:hover {
+  border-bottom-color: rgba(255, 255, 255, 0.5);
+}
+
+.ativo {
+  border-bottom-color: var(--cor-superficie);
+  font-weight: bold;
+}
+
+.ola {
+  opacity: 0.85;
+}
+
+.sair {
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  background: transparent;
+  color: var(--cor-superficie);
+  cursor: pointer;
+}
+
+.sair:hover {
+  background: rgba(255, 255, 255, 0.15);
 }

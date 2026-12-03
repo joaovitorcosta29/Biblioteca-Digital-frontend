@@ -1,62 +1,29 @@
 .card {
   display: flex;
   flex-direction: column;
-  background: var(--cor-superficie);
-  border: 1px solid var(--cor-borda);
-  border-radius: var(--raio);
-  overflow: hidden;
-  transition: transform 0.15s, box-shadow 0.15s;
-}
-
-.card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+  gap: 10px;
 }
 
 .capa {
-  aspect-ratio: 2 / 3;
-  background: var(--cor-borda);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  position: relative;
+  border-radius: var(--raio);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  transition: transform 0.15s, box-shadow 0.15s;
 }
 
-.capa img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.semCapa {
-  color: var(--cor-texto-suave);
-  font-size: 0.9rem;
-}
-
-.info {
-  padding: 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  flex: 1;
-}
-
-.titulo {
-  font-size: 1rem;
-  line-height: 1.25;
-}
-
-.autor,
-.genero {
-  font-size: 0.85rem;
-  color: var(--cor-texto-suave);
+.card:hover .capa,
+.card:focus-visible .capa {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
 }
 
 .etiqueta {
-  margin-top: auto;
-  align-self: flex-start;
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
   padding: 2px 10px;
   border-radius: 999px;
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   font-weight: bold;
 }
 
@@ -68,4 +35,31 @@
 .emprestado {
   background: var(--cor-erro-fundo);
   color: var(--cor-erro);
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.titulo {
+  font-size: 0.95rem;
+  line-height: 1.25;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.autor {
+  font-size: 0.85rem;
+  color: var(--cor-texto-suave);
+}
+
+.genero {
+  font-size: 0.75rem;
+  color: var(--cor-primaria);
+  font-weight: bold;
 }

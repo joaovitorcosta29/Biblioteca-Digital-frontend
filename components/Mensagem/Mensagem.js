@@ -4,7 +4,10 @@ import styles from "./Mensagem.module.css";
 export default function Mensagem({ tipo = "info", texto }) {
   if (!texto) return null;
   return (
-    <p className={`${styles.mensagem} ${styles[tipo]}`} role="status">
+    <p
+      className={`${styles.mensagem} ${styles[tipo]}`}
+      role={tipo === "erro" ? "alert" : "status"}
+    >
       {texto}
     </p>
   );

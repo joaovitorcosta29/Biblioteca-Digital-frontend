@@ -1,0 +1,35 @@
+.imagem,
+.semImagem {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  border-radius: var(--raio);
+}
+
+.imagem {
+  object-fit: cover;
+  background: var(--cor-borda);
+}
+
+.semImagem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 14px;
+  text-align: center;
+  color: #ffffff;
+}
+
+.tituloCapa {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.05rem;
+  font-weight: bold;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.autorCapa {
+  font-size: 0.8rem;
+  opacity: 0.85;
+}

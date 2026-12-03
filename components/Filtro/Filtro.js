@@ -2,28 +2,39 @@
 
 import styles from "./Filtro.module.css";
 
-export default function Filtro({ generos, generoId, onGenero, busca, onBusca }) {
+// Não guarda nada: quem guarda é a página. O filtro só mostra e avisa.
+// generoId: o id escolhido (0 = todos). aoMudarGenero / aoMudarBusca: funções da página.
+export default function Filtro({ generos, generoId, aoMudarGenero, busca, aoMudarBusca }) {
   return (
     <div className={styles.filtro}>
       <input
         type="search"
-        className={styles.campo}
+        className={styles.busca}
         placeholder="Buscar por título ou autor"
+        aria-label="Buscar por título ou autor"
         value={busca}
-        onChange={(e) => onBusca(e.target.value)}
+        onChange={(e) => aoMudarBusca(e.target.value)}
       />
-      <select
-        className={styles.campo}
-        value={generoId}
-        onChange={(e) => onGenero(e.target.value)}
-      >
-        <option value="">Todos os gêneros</option>
+
+      <div className={styles.generos}>
+        <button
+          type="button"
+          className={generoId === 0 ? styles.ativo : styles.opcao}
+          onClick={() => aoMudarGenero(0)}
+        >
+          Todos
+        </button>
         {generos.map((g) => (
-          <option key={g.id} value={g.id}>
+          <button
+            key={g.id}
+            type="button"
+            className={generoId === g.id ? styles.ativo : styles.opcao}
+            onClick={() => aoMudarGenero(g.id)}
+          >
             {g.nome}
-          </option>
+          </button>
         ))}
-      </select>
+      </div>
     </div>
   );
 }

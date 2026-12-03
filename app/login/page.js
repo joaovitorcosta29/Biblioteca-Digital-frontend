@@ -4,6 +4,8 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import Mensagem from "@/components/Mensagem/Mensagem";
+import { chamarApi } from "@/lib/api";
+import { entrar } from "@/lib/sessao";
 import styles from "./page.module.css";
 
 function validar({ email, senha }) {
@@ -34,9 +36,17 @@ export default function Login() {
     if (Object.keys(novosErros).length > 0) return;
 
     setEnviando(true);
-    console.log("Login:", valores.email);
-    setEnviando(false);
-    router.push("/");
+    try {
+      const dados = await chamarApi("/login", {
+        method: "POST",
+        body: { email: valores.email.trim(), senha: valores.senha },
+      });
+      entrar(dados.token, dados.usuario.nome); // guarda o login no navegador
+      router.replace("/"); // replace: o "voltar" do navegador não volta para o login
+    } catch (e) {
+      setErroGeral(e.message); // ex.: "E-mail ou senha inválidos"
+      setEnviando(false);
+    }
   }
 
   return (

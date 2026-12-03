@@ -38,6 +38,7 @@ function validar(v) {
 
   if (!v.titulo.trim()) erros.titulo = "O título é obrigatório.";
   if (!v.autor.trim()) erros.autor = "O autor é obrigatório.";
+  if (v.genero_id === "") erros.genero_id = "Escolha um gênero.";
 
   if (v.ano !== "") {
     const ano = Number(v.ano);
@@ -90,7 +91,7 @@ export default function FormLivro({
         isbn: valores.isbn.replace(/[-\s]/g, "") || null,
         sinopse: valores.sinopse.trim() || null,
         capa_url: valores.capa_url.trim() || null,
-        genero_id: valores.genero_id === "" ? null : Number(valores.genero_id),
+        genero_id: Number(valores.genero_id),
         disponivel: valores.disponivel,
       });
     } catch (erro) {
@@ -123,13 +124,14 @@ export default function FormLivro({
         />
 
         <Campo
-          rotulo="Gênero"
+          rotulo="Gênero *"
           id="genero_id"
           name="genero_id"
           value={valores.genero_id}
           onChange={alterar}
+          erro={erros.genero_id}
         >
-          <option value="">Sem gênero</option>
+          <option value="">Escolha...</option>
           {generos.map((g) => (
             <option key={g.id} value={g.id}>
               {g.nome}
