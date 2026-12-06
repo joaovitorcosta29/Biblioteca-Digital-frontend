@@ -26,7 +26,7 @@ export default function Cabecalho() {
     <header className={styles.cabecalho}>
       <div className={styles.conteudo}>
         <Link href="/" className={styles.logo}>
-          📚 Biblioteca Digital
+          Biblioteca Digital
         </Link>
         <nav className={styles.menu}>
           {links.map((link) => (
